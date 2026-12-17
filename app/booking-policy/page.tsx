@@ -19,10 +19,12 @@ const sections: { title: string; items: string[] }[] = [
   {
     title: "1. Booking your appointment",
     items: [
-      "Book online through our scheduler, or by phone during business hours (Monday to Friday, 9 AM to 6 PM Eastern).",
+      "Book online on our booking page, or by phone during business hours (Monday to Friday, 9 AM to 6 PM Eastern). Online bookings can be made from 2 hours to 60 days ahead.",
       "Choose the service that matches what you need. Each service has a set length. If you need more than one service, book each one, or book the longer slot.",
       "One booking covers one person or one business. Couples filing two personal returns should book two Personal Income Tax Return appointments.",
-      "You will receive an email confirmation. Please check that your name, email and phone number are correct.",
+      "Your booking is confirmed on screen with a reference number (for example CB-1A2B3C). Keep it, together with the email you booked with, to manage your appointment.",
+      "Please make sure your name, email and phone number are correct so we can reach you if anything changes.",
+      "To keep the calendar fair, you can book one appointment per day online. Call us if you need more.",
     ],
   },
   {
@@ -37,7 +39,7 @@ const sections: { title: string; items: string[] }[] = [
   {
     title: "3. Cancelling and rescheduling",
     items: [
-      "Please cancel or reschedule at least 24 hours before your appointment, using the link in your confirmation email or by calling us.",
+      "Please cancel or reschedule at least 24 hours before your appointment, on the Manage booking page (/book/manage) or by calling us.",
       "Late cancellations (less than 24 hours) and missed appointments may be charged up to 50% of the service fee.",
       "After two missed appointments, we may ask for payment in advance for future bookings.",
       "If we need to reschedule, we will contact you as early as possible and offer the next available time.",

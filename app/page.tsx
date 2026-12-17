@@ -1,17 +1,12 @@
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { Reveal } from "@/components/Reveal";
-import { ServiceCard } from "@/components/ServiceCard";
-import { business, services } from "@/lib/site";
-
-const featured = ["personal-income-tax-return", "bookkeeping-accounting", "corporate-tax-return"]
-  .map((slug) => services.find((s) => s.slug === slug)!)
-  .filter(Boolean);
+import { business, formatPrice, services } from "@/lib/site";
 
 const steps = [
   { n: "1", title: "Pick a service", body: "Browse clear, upfront prices. Not sure? Start with the free 30-minute consultation." },
-  { n: "2", title: "Choose a time", body: "Book a slot that suits you, Monday to Friday, 9 AM to 6 PM. Confirmation arrives by email." },
-  { n: "3", title: "Meet and relax", body: "Bring your documents and questions. We take care of the numbers and the filing." },
+  { n: "2", title: "Choose a time", body: "See live availability and pick a slot, Monday to Friday, 9 AM to 6 PM." },
+  { n: "3", title: "Get confirmed instantly", body: "You get a booking reference right away, plus a calendar invite. Bring your documents and we handle the rest." },
 ];
 
 export default function Home() {
@@ -45,46 +40,66 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Product-style visual */}
-        <Reveal className="relative mx-auto mt-20 max-w-5xl">
-          <div className="card grid gap-4 p-4 sm:grid-cols-3 sm:p-6">
-            <div className="rounded-3xl bg-mist p-6 sm:col-span-2">
-              <p className="text-sm text-muted">Your tax return</p>
-              <p className="mt-1 text-2xl font-semibold tracking-tight">T1 + TP-1 · 2026</p>
-              <div className="mt-6 space-y-3">
-                {[
-                  ["Documents received", "done"],
-                  ["Deductions and credits reviewed", "done"],
-                  ["Filed with CRA and Revenu Québec", "now"],
-                ].map(([label, state]) => (
-                  <div key={label} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3">
-                    <span className={`grid size-6 place-items-center rounded-full ${state === "done" ? "bg-g-green text-white" : "bg-brand-tint text-brand"}`}>
-                      {state === "done" ? <Icon name="check" className="size-3.5" /> : <span className="size-2 animate-pulse rounded-full bg-brand" />}
-                    </span>
-                    <span className="text-sm font-medium">{label}</span>
-                  </div>
-                ))}
+        {/* Quick book: every service, one tap to book */}
+        <div className="relative mx-auto mt-16 max-w-5xl animate-rise [animation-delay:150ms]">
+          <div className="card p-4 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-4 pt-1">
+              <div>
+                <h2 className="text-xl font-semibold tracking-tight">Book in under a minute</h2>
+                <p className="text-sm text-muted">Pick a service to see live availability.</p>
               </div>
+              <p className="inline-flex items-center gap-2 rounded-full bg-[#e6f4ea] px-3 py-1 text-xs font-semibold text-[#137333]">
+                <Icon name="clock" className="size-3.5" /> Mon–Fri · 9 AM – 6 PM
+              </p>
             </div>
-            <div className="flex flex-col gap-4">
-              <div className="rounded-3xl bg-ink p-6 text-white">
-                <Icon name="calendar" className="size-6 text-white/70" />
-                <p className="mt-6 text-sm text-white/60">Next appointment</p>
-                <p className="text-lg font-semibold">Tuesday, 10:30 AM</p>
-                <p className="text-sm text-white/60">Personal Tax Consultation</p>
-              </div>
-              <div className="flex-1 rounded-3xl bg-gradient-to-br from-brand to-[#6a4cff] p-6 text-white">
-                <p className="text-sm text-white/70">Start for</p>
-                <p className="text-4xl font-semibold tracking-tight">Free</p>
-                <p className="mt-1 text-sm text-white/70">30-minute intro call</p>
-              </div>
+            <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              {services.map((s) => (
+                <Link
+                  key={s.slug}
+                  href={`/book?service=${s.slug}`}
+                  className="group flex items-center gap-3 rounded-2xl bg-mist p-4 transition hover:bg-brand-tint"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white text-brand shadow-sm">
+                    <Icon name={s.icon} className="size-5" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-semibold leading-snug">{s.name}</span>
+                    <span className="block text-xs text-muted">
+                      {s.duration} · <span className={s.price === 0 ? "font-semibold text-g-green" : ""}>{formatPrice(s.price)}</span>
+                      {s.popular && <span className="ml-1.5 font-semibold text-[#a05a00]">· Popular</span>}
+                    </span>
+                  </span>
+                  <Icon name="arrow" className="size-4 shrink-0 text-muted transition group-hover:translate-x-0.5 group-hover:text-brand" />
+                </Link>
+              ))}
             </div>
           </div>
-        </Reveal>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="px-5 py-24">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="text-center">
+            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Booking takes a minute.</h2>
+            <p className="mt-3 text-lg text-muted">Three steps. That’s it.</p>
+          </Reveal>
+          <div className="mt-14 grid gap-5 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <Reveal key={s.n} delay={i * 100}>
+                <div className="card h-full p-8">
+                  <span className="grid size-11 place-items-center rounded-full bg-brand-tint text-lg font-semibold text-brand">{s.n}</span>
+                  <h3 className="mt-6 text-xl font-semibold tracking-tight">{s.title}</h3>
+                  <p className="mt-2 text-muted">{s.body}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Bento: what we do */}
-      <section className="px-5 py-24">
+      <section className="px-5 pb-24">
         <div className="mx-auto max-w-6xl">
           <Reveal className="max-w-2xl">
             <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Everything your finances need. In one place.</h2>
@@ -133,49 +148,6 @@ export default function Home() {
                 <p className="mt-2 text-muted">Help with CRA and Revenu Québec notices, reassessments and corrections.</p>
               </div>
             </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Popular services */}
-      <section className="bg-white px-5 py-24">
-        <div className="mx-auto max-w-6xl">
-          <Reveal className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Popular services</h2>
-              <p className="mt-3 text-lg text-muted">Upfront pricing. No surprises.</p>
-            </div>
-            <Link href="/services" className="group inline-flex items-center gap-1 font-medium text-brand">
-              See all {services.length} services <Icon name="arrow" className="size-4 transition group-hover:translate-x-0.5" />
-            </Link>
-          </Reveal>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {featured.map((s, i) => (
-              <Reveal key={s.slug} delay={i * 80}>
-                <ServiceCard service={s} />
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section className="px-5 py-24">
-        <div className="mx-auto max-w-6xl">
-          <Reveal className="text-center">
-            <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Booking takes a minute.</h2>
-            <p className="mt-3 text-lg text-muted">Three steps. That’s it.</p>
-          </Reveal>
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <Reveal key={s.n} delay={i * 100}>
-                <div className="card h-full p-8">
-                  <span className="grid size-11 place-items-center rounded-full bg-brand-tint text-lg font-semibold text-brand">{s.n}</span>
-                  <h3 className="mt-6 text-xl font-semibold tracking-tight">{s.title}</h3>
-                  <p className="mt-2 text-muted">{s.body}</p>
-                </div>
-              </Reveal>
-            ))}
           </div>
         </div>
       </section>
