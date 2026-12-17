@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/lib/site";
 
-const base = "https://canbecaccounting.vercel.app";
+const base = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return ["", "/services", "/about", "/book", "/book/manage", "/booking-policy", "/contact"].map((p) => ({
