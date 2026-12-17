@@ -1,5 +1,3 @@
-export const BOOKING_URL = "https://canbecaccounting.setmore.com";
-
 export const business = {
   name: "Canbec Accounting Services",
   legalName: "Canbec Accounting Services Inc.",
@@ -37,6 +35,7 @@ export type Service = {
   summary: string;
   includes: string[];
   icon: IconName;
+  popular?: boolean;
 };
 
 export type IconName =
@@ -52,38 +51,6 @@ export type IconName =
 
 export const services: Service[] = [
   {
-    slug: "free-initial-consultation",
-    name: "Free initial consultation",
-    duration: "30 min",
-    minutes: 30,
-    price: 0,
-    category: "Consultation",
-    summary:
-      "A short intro call to understand your situation and point you to the right service.",
-    includes: [
-      "Discuss your needs and goals",
-      "Recommend the right next step",
-      "Excludes tax preparation, document review and detailed tax advice",
-    ],
-    icon: "spark",
-  },
-  {
-    slug: "gst-hst-qst-filing",
-    name: "GST/HST & QST Filing Consultation",
-    duration: "30 min",
-    minutes: 30,
-    price: 0,
-    category: "Business",
-    summary:
-      "Help with GST/HST and QST registration, filing, and questions about your tax accounts.",
-    includes: [
-      "Registration guidance",
-      "Filing periods and deadlines",
-      "Tax account questions",
-    ],
-    icon: "receipt",
-  },
-  {
     slug: "personal-income-tax-return",
     name: "Personal Income Tax Return",
     duration: "30 min",
@@ -98,22 +65,57 @@ export const services: Service[] = [
       "Electronic filing",
     ],
     icon: "person",
+    popular: true,
   },
   {
-    slug: "personal-tax-consultation",
-    name: "Personal Tax Consultation",
+    slug: "free-initial-consultation",
+    name: "Free initial consultation",
     duration: "30 min",
     minutes: 30,
-    price: 40,
-    category: "Personal",
+    price: 0,
+    category: "Consultation",
     summary:
-      "Answers about income tax, tax notices, deductions and credits from a professional.",
+      "A short intro call to understand your situation and point you to the right service.",
     includes: [
-      "Income tax questions",
-      "Understanding your notices",
-      "Deductions and credits",
+      "Discuss your needs and goals",
+      "Recommend the right next step",
+      "Excludes tax preparation, document review and detailed tax advice",
     ],
-    icon: "chat",
+    icon: "spark",
+    popular: true,
+  },
+  {
+    slug: "bookkeeping-accounting",
+    name: "Bookkeeping & Accounting Consultation",
+    duration: "1 hr",
+    minutes: 60,
+    price: 80,
+    category: "Business",
+    summary:
+      "Bookkeeping and cloud accounting for small businesses, corporations and the self-employed.",
+    includes: [
+      "Cloud bookkeeping setup and review",
+      "Monthly and year-end records",
+      "Financial statements guidance",
+    ],
+    icon: "ledger",
+    popular: true,
+  },
+  {
+    slug: "corporate-tax-return",
+    name: "Corporate Tax Return (T2 / CO-17)",
+    duration: "1 hr",
+    minutes: 60,
+    price: 300,
+    category: "Business",
+    summary:
+      "Preparation and filing of your federal T2 and Quebec CO-17 corporate returns.",
+    includes: [
+      "Federal T2 return",
+      "Quebec CO-17 return",
+      "Year-end review",
+    ],
+    icon: "building",
   },
   {
     slug: "self-employed-income-tax",
@@ -132,36 +134,36 @@ export const services: Service[] = [
     icon: "briefcase",
   },
   {
-    slug: "bookkeeping-accounting",
-    name: "Bookkeeping & Accounting Consultation",
-    duration: "1 hr",
-    minutes: 60,
-    price: 80,
+    slug: "gst-hst-qst-filing",
+    name: "GST/HST & QST Filing Consultation",
+    duration: "30 min",
+    minutes: 30,
+    price: 0,
     category: "Business",
     summary:
-      "Bookkeeping and cloud accounting for small businesses, corporations and the self-employed.",
+      "Help with GST/HST and QST registration, filing, and questions about your tax accounts.",
     includes: [
-      "Cloud bookkeeping setup and review",
-      "Monthly and year-end records",
-      "Financial statements guidance",
+      "Registration guidance",
+      "Filing periods and deadlines",
+      "Tax account questions",
     ],
-    icon: "ledger",
+    icon: "receipt",
   },
   {
-    slug: "corporate-tax-return",
-    name: "Corporate Tax Return (T2 / CO-17)",
-    duration: "1 hr",
-    minutes: 60,
-    price: 300,
-    category: "Business",
+    slug: "personal-tax-consultation",
+    name: "Personal Tax Consultation",
+    duration: "30 min",
+    minutes: 30,
+    price: 40,
+    category: "Personal",
     summary:
-      "Preparation and filing of your federal T2 and Quebec CO-17 corporate returns.",
+      "Answers about income tax, tax notices, deductions and credits from a professional.",
     includes: [
-      "Federal T2 return",
-      "Quebec CO-17 return",
-      "Year-end review",
+      "Income tax questions",
+      "Understanding your notices",
+      "Deductions and credits",
     ],
-    icon: "building",
+    icon: "chat",
   },
   {
     slug: "business-registration-startup",
