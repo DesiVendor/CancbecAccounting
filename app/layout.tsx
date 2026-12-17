@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { GoogleTagManager, GoogleTagManagerNoScript } from "@/components/Analytics";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { business, SITE_URL } from "@/lib/site";
@@ -53,12 +54,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-CA" className={inter.variable}>
       <body className="min-h-dvh font-sans">
+        <GoogleTagManagerNoScript />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:shadow">
           Skip to content
         </a>
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <GoogleTagManager />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

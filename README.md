@@ -50,6 +50,18 @@ on conflict (key) do update set value = excluded.value;
 Without these variables, `npm run dev` uses an in-memory store (staff password `dev`), and production
 shows a "call us to book" message instead of taking bookings.
 
+## Analytics
+
+Google Tag Manager container `GTM-ML25ZMH3` loads on every page (`components/Analytics.tsx`).
+Set up Google Analytics 4 inside GTM. The booking flow also pushes these events to the data layer:
+
+| Event | When | Fields |
+| --- | --- | --- |
+| `booking_service_selected` | A service is picked on `/book` | `service`, `value`, `currency` |
+| `booking_confirmed` | A booking succeeds | `service`, `service_name`, `value`, `currency` |
+
+No names, emails or phone numbers are sent.
+
 ## Run locally
 
 ```bash

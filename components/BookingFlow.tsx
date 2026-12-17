@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { bookableDays, bookingErrors, formatDateLong, formatTime, TZ } from "@/lib/booking";
 import { business, formatPrice, services, type Service } from "@/lib/site";
 import { Icon } from "./Icon";
+import { track } from "@/lib/track";
 
 type Step = 1 | 2 | 3 | 4;
 type Created = { ref: string; starts_at: string; ends_at: string; service_name: string; price: number };
@@ -112,6 +113,12 @@ export function BookingFlow() {
         return;
       }
       setCreated(j.booking);
+      track("booking_confirmed", {
+        service: service.slug,
+        service_name: service.name,
+        value: service.price,
+        currency: "CAD",
+      });
       go(4);
     } catch {
       setError("We couldn’t reach the server. Please check your connection and try again.");
@@ -163,6 +170,7 @@ export function BookingFlow() {
                     onClick={() => {
                       setService(s);
                       setTime(null);
+                      track("booking_service_selected", { service: s.slug, value: s.price, currency: "CAD" });
                       go(2);
                     }}
                     className={`card card-hover group flex w-full items-center gap-4 p-5 text-left ${service?.slug === s.slug ? "ring-2 ring-brand" : ""}`}
