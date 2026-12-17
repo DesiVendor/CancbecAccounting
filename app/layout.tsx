@@ -3,12 +3,13 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { business } from "@/lib/site";
+import { business, SITE_URL } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://canbecaccounting.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "./" },
   title: {
     default: "Canbec Accounting Services | Accounting & Tax in Greater Montreal",
     template: "%s | Canbec Accounting Services",
@@ -20,6 +21,8 @@ export const metadata: Metadata = {
     description: "Accounting and tax, made simple. Book an appointment online.",
     type: "website",
     locale: "en_CA",
+    url: SITE_URL,
+    siteName: "Canbec Accounting Services",
   },
 };
 
@@ -31,6 +34,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "AccountingService",
   name: business.legalName,
+  url: SITE_URL,
   telephone: business.phone,
   email: business.email,
   address: {

@@ -2,6 +2,8 @@
 
 Marketing and booking site for Canbec Accounting Services Inc. (Vaudreuil-Dorion, Greater Montreal).
 
+Live at https://www.canbecaccounting.com (the bare domain canbecaccounting.com redirects there).
+
 Built with Next.js (App Router), React and Tailwind CSS 4. Deploys to Vercel with no extra settings.
 
 ## Pages

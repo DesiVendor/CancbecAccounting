@@ -1,3 +1,6 @@
+// Primary domain. canbecaccounting.com redirects here (308) in Vercel.
+export const SITE_URL = "https://www.canbecaccounting.com";
+
 export const business = {
   name: "Canbec Accounting Services",
   legalName: "Canbec Accounting Services Inc.",
